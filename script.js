@@ -22,9 +22,10 @@ const label={silk:'Silk & Tussar',cotton:'Cotton & Linen',designer:'Designer'};
 function render(f){
   grid.innerHTML=items.filter(x=>f==='all'||x.c===f).map(x=>{
     const msg=encodeURIComponent(`Hi Sharva Sadi, I'm interested in "${x.n}". Is it available?`);
-    return `<a class="card" href="https://wa.me/919003840508?text=${msg}" target="_blank" rel="noopener">
+    return `<article class="card">
       <img loading="lazy" src="images/${x.i}.jpg" alt="${x.n}">
-      <div><h3>${x.n}</h3><p>${label[x.c]} · <b>${x.p}</b></p></div></a>`}).join('');
+      <div><h3>${x.n}</h3><p>${label[x.c]}</p><p><b>${x.p}</b></p>
+      <a class="wa" href="https://wa.me/919003840508?text=${msg}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.8c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm6 15.500c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.6l-1-2.200c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.800s1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100.8.400 1.400.6 1.900.7.800.3 1.500.2 2.100.1.600-.1 1.900-.8 2.200-1.500.3-.8.300-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg>Order on WhatsApp</a></div></article>`}).join('');
 }
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
